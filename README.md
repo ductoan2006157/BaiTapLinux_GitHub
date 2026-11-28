@@ -9,7 +9,7 @@
 ## 2. Môi trường thực hành
 - Hệ điều hành: Ubuntu
 - Phiên bản: Ubuntu WSL2
-- Git version: (dien ket qua lenh git --version)
+- Git version: git version 2.53.0
 
 ## 3. Các lệnh Linux đã sử dụng
 - `mkdir -p`, `touch`, `ls -R`: Tạo thư mục, tệp và hiển thị cấu trúc thư mục.
