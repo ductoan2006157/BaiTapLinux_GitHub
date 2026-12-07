@@ -1,7 +1,16 @@
 #!/bin/bash
 
-FILE="$HOME/toan_2400163/data/khoahoc.csv"
+FILE="$HOME/toan_2400163/data/khoahoc2.csv"
 
-count=$(awk -F',' 'NR > 1 && ($4 + 0) > 1000000 { c++ } END { print c + 0 }' "$FILE")
+if [ ! -f "$FILE" ]; then
+    echo "Khong tim thay file $FILE"
+    exit 1
+fi
+
+count=$(awk -F',' 'NR > 1 {
+    val = $4
+    gsub(/[^0-9]/, "", val)
+    if (val + 0 > 1000000) count++
+} END { print count + 0 }' "$FILE")
 
 echo "So khoa hoc co hoc phi > 1.000.000 VND: $count"
